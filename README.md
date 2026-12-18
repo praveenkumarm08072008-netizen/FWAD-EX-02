@@ -1,9 +1,10 @@
-EX-02  ORM Web Application
-AIM
+# EX-02  ORM Web Application
+
+## AIM
 
 To develop a Django Application to store and retrieve data from a Course Registration Database using ORM.
 
-DESIGN STEPS
+## DESIGN STEPS
 
 STEP 1:
 Clone the problem from GitHub
@@ -29,10 +30,35 @@ Apply the migration files of the created app to the database
 STEP 8:
 Execute Django admin using localhost and create details for 10 entries
 
-PROGRAM:
+## PROGRAM:
+```
+admin.py
+from django.contrib import admin
+from .models import Student
 
-OUTPUT:
+class StudentAdmin(admin.ModelAdmin):
+    list_display = ('name', 'register_number', 'department', 'course', 'email')
 
-RESULT
+admin.site.register(Student, StudentAdmin)
+
+models.py
+from django.db import models
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    register_number = models.IntegerField(unique=True)
+    department = models.CharField(max_length=50)
+    course = models.CharField(max_length=100)
+    email = models.EmailField()
+    
+    def __str__(self):
+        return self.name
+
+```
+
+
+## OUTPUT:
+<img width="1632" height="956" alt="Screenshot 2026-12-18 081741" src="https://github.com/user-attachments/assets/ab645017-020f-4194-b809-884534a11173" />
+
+## RESULT
 
 Thus, the program for creating a Course Registration Database  using ORM has been executed successfully.
